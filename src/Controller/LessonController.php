@@ -29,8 +29,22 @@ class LessonController extends AbstractController
             throw $this->createNotFoundException('Lesson not found');
         }
 
+        $previousLesson = null;
+        $nextLesson = null;
+        if ($module = $lesson->getModule()) {
+            $lessons = $module->getLessons()->toArray();
+            $lessonIndex = array_search($lesson, $lessons, true);
+
+            if ($lessonIndex !== false) {
+                $previousLesson = $lessons[$lessonIndex - 1] ?? null;
+                $nextLesson = $lessons[$lessonIndex + 1] ?? null;
+            }
+        }
+
         return $this->render('lesson/index.html.twig', [
             'lesson' => $lesson,
+            'previousLesson' => $previousLesson,
+            'nextLesson' => $nextLesson,
             'submissions' => $entityManager->getRepository(Submission::class)->findAll(),
         ]);
     }

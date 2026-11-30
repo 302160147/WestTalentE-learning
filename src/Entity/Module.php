@@ -30,6 +30,7 @@ class Module
     /**
      * @var Collection<int, Lesson>
      */
+    #[ORM\OrderBy(['id' => 'ASC'])]
     #[ORM\OneToMany(targetEntity: Lesson::class, mappedBy: 'module')]
     private Collection $Lessons;
 
