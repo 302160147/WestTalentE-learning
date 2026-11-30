@@ -78,7 +78,7 @@ class UserCrudController extends AbstractCrudController
             ->allowMultipleChoices()
             ->renderAsBadges([
                 'ROLE_ADMIN' => 'danger',
-                'ROLE_EDITOR' => 'warning',
+                'ROLE_TEACHER' => 'warning',
                 'ROLE_USER' => 'secondary',
             ])
             ->setChoices([
