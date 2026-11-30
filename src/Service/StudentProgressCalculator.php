@@ -33,7 +33,7 @@ class StudentProgressCalculator
     public function calculate(User $user, Module $module, ?Assignment $pendingAssignment = null): array
     {
         $submittedAssignmentIds = array_fill_keys(
-            $this->submissionRepository->findCompletedAssignmentIdsForUserAndModule($user, $module),
+            $this->submissionRepository->findSubmittedAssignmentIdsForUserAndModule($user, $module),
             true
         );
         if ($pendingAssignment?->getId() !== null) {

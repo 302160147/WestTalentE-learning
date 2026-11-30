@@ -6,7 +6,6 @@ use App\Entity\User;
 use App\Entity\Studentprogress;
 use App\Repository\ModuleRepository;
 use App\Repository\StudentprogressRepository;
-use App\Repository\SubmissionRepository;
 use App\Repository\UserRepository;
 use App\Service\StudentProgressCalculator;
 use Doctrine\ORM\EntityManagerInterface;
