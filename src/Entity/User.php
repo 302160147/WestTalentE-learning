@@ -76,12 +76,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         return $this->firstName.' '.$this->lastName;
     }
-
     public function __toString(): string
     {
         return $this->firstName.' '.$this->lastName;
     }
-
     public function getEmail(): ?string
     {
         return $this->email;
