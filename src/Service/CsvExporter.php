@@ -20,9 +20,13 @@ class CsvExporter
         $data = [];
         foreach ($result as $index => $row) {
             foreach ($row as $columnKey => $columnValue) {
-                $data[$index][$columnKey] = $columnValue instanceof \DateTimeInterface
-                    ? $columnValue->format('Y-m-d H:i:s')
-                    : $columnValue;
+                if ($columnValue instanceof \DateTimeInterface) {
+                    $data[$index][$columnKey] = $columnValue->format('Y-m-d H:i:s');
+                } elseif (is_array($columnValue)) {
+                    $data[$index][$columnKey] = implode(', ', $columnValue);
+                } else {
+                    $data[$index][$columnKey] = $columnValue;
+                }
             }
         }
 

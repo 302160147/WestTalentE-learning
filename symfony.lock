@@ -50,6 +50,9 @@
     "jorisdugue/easyadmin-extra-bundle": {
         "version": "1.0.3"
     },
+    "novora/easyadmin-bulk-edit-bundle": {
+        "version": "v1.1.3"
+    },
     "symfony/asset-mapper": {
         "version": "8.1",
         "recipe": {
