@@ -1049,6 +1049,32 @@ body {
     color: var(--profile-primary);
 }
 
+.lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.lesson-navigation-link {
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #475569;
+    font-weight: 700;
+    padding: 0.65rem 0.9rem;
+}
+
+.lesson-navigation-link:hover {
+    border-color: #b8c7df;
+    background: #fff;
+    color: var(--profile-primary);
+}
+
+.lesson-navigation-next {
+    margin-left: auto;
+}
+
 .lesson-content-card,
 .lesson-questions-card {
     border: 1px solid var(--profile-border);

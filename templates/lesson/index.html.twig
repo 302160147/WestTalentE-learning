@@ -146,6 +146,23 @@
                     </aside>
                 </div>
             </div>
+
+            {% if previousLesson or nextLesson %}
+                <nav class="lesson-navigation" aria-label="Navigatie lessen">
+                    {% if previousLesson %}
+                        <a href="{{ path('app_lesson', {id: previousLesson.id}) }}" class="btn lesson-navigation-link">
+                            <span aria-hidden="true">&larr;</span>
+                            Vorige les: {{ previousLesson.name }}
+                        </a>
+                    {% endif %}
+                    {% if nextLesson %}
+                        <a href="{{ path('app_lesson', {id: nextLesson.id}) }}" class="btn lesson-navigation-link lesson-navigation-next">
+                            Volgende les: {{ nextLesson.name }}
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    {% endif %}
+                </nav>
+            {% endif %}
         </div>
     </main>
 {% endblock %}
