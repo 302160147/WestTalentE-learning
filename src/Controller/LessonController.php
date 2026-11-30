@@ -13,6 +13,8 @@ use App\Form\SubmissionType;
 use App\Repository\LessonRepository;
 use App\Repository\StudentprogressRepository;
 use App\Repository\SubmissionRepository;
+use App\Service\StudentProgressCalculator;
+use App\Service\SubmissionGrader;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -54,6 +56,7 @@ class LessonController extends AbstractController
         EntityManagerInterface $entityManager,
         StudentprogressRepository $studentprogressRepository,
         SubmissionRepository $submissionRepository,
+        StudentProgressCalculator $studentProgressCalculator,
         int $id,
         Request $request
     ): Response {
@@ -68,10 +71,9 @@ class LessonController extends AbstractController
         }
 
         $lesson = $assignment->getLesson();
-        if ($submissionRepository->findOneBy(['user' => $user, 'assignment' => $assignment])) {
-            $this->addFlash('info', 'Je hebt deze vraag al gemaakt.');
-
-            return $this->redirectToRoute('app_lesson', ['id' => $lesson->getId()]);
+        $existingSubmission = $submissionRepository->findOneBy(['user' => $user, 'assignment' => $assignment]);
+        if ($existingSubmission instanceof Submission) {
+            return $this->redirectToRoute('app_lesson_feedback', ['id' => $existingSubmission->getId()]);
         }
 
         $submission = (new Submission())->setAssignment($assignment);
@@ -99,55 +101,38 @@ class LessonController extends AbstractController
                 && $module->getNiveau()?->getId() === $user->getNiveau()->getId()
                 && in_array('ROLE_STUDENT', $user->getRoles(), true)
             ) {
-                $completedLessons = $submissionRepository->countCompletedLessonsForUserAndModule($user, $module);
-                if ($submissionRepository->countForUserAndLesson($user, $lesson) === 0) {
-                    ++$completedLessons;
+                $progress = $studentprogressRepository->findOneBy([
+                    'user' => $user,
+                    'module' => $module,
+                ]);
+                if (!$progress) {
+                    $progress = (new Studentprogress())
+                        ->setUser($user)
+                        ->setModule($module)
+                        ->setStatus('Nog niet gestart');
                 }
 
-                foreach ($user->getNiveau()->getModules() as $progressModule) {
-                    $progress = $studentprogressRepository->findOneBy([
-                        'user' => $user,
-                        'module' => $progressModule,
-                    ]);
+                $moduleProgress = $studentProgressCalculator->calculate($user, $module, $assignment);
+                $progress
+                    ->setLesson($lesson)
+                    ->setCompletedLesson($moduleProgress['completed'])
+                    ->setTotalLessons($moduleProgress['total']);
 
-                    if (!$progress) {
-                        $progress = (new Studentprogress())
-                            ->setUser($user)
-                            ->setModule($progressModule)
-                            ->setLesson(null)
-                            ->setCompletedLesson(0)
-                            ->setTotalLessons($progressModule->getLessons()->count())
-                            ->setStatus('Nog niet gestart');
-                    }
-
-                    $totalLessons = $progressModule->getLessons()->count();
-                    $wasApproved = $progress->getStatus() === 'Goedgekeurd';
-                    $progress->setTotalLessons($totalLessons);
-
-                    if ($progressModule->getId() === $module->getId()) {
-                        $progress
-                            ->setLesson($lesson)
-                            ->setCompletedLesson(min($completedLessons, $totalLessons));
-
-                        if (!$wasApproved) {
-                            $progress->setStatus(
-                                $totalLessons > 0 && $completedLessons >= $totalLessons
-                                    ? 'Voltooid'
-                                    : 'Bezig'
-                            );
-                        }
-                    }
-
-                    $entityManager->persist($progress);
+                if ($progress->getStatus() !== 'Goedgekeurd') {
+                    $progress->setStatus(
+                        $moduleProgress['total'] > 0 && $moduleProgress['completed'] >= $moduleProgress['total']
+                            ? 'Voltooid'
+                            : 'Bezig'
+                    );
                 }
+
+                $entityManager->persist($progress);
             }
 
             $entityManager->persist($submission);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Opdracht verstuurd.');
-
-            return $this->redirectToRoute('app_lesson', ['id' => $lesson->getId()]);
+            return $this->redirectToRoute('app_lesson_feedback', ['id' => $submission->getId()]);
         }
 
         return $this->render('lesson/opdracht.html.twig', [
@@ -157,16 +142,17 @@ class LessonController extends AbstractController
         ]);
     }
     #[Route('/lesson/feedback/{id}', name: 'app_lesson_feedback')]
-    public function feedback(int $id, EntityManagerInterface $entityManager, Request $request): Response
+    public function feedback(int $id, EntityManagerInterface $entityManager, SubmissionGrader $submissionGrader): Response
     {
-
         $submissions = $entityManager->getRepository(Submission::class)->find($id);
-        $assignment = $submissions->getAssignment();
+        if (!$submissions instanceof Submission || !$submissions->getAssignment()) {
+            throw $this->createNotFoundException('Submission not found');
+        }
 
         return $this->render('lesson/feedback.html.twig', [
-            'assignments' => $assignment,
+            'assignments' => $submissions->getAssignment(),
             'submissions' => $submissions,
-
+            'isCorrect' => $submissionGrader->isCorrect($submissions),
         ]);
     }
 }

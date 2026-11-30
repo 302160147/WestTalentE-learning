@@ -39,6 +39,22 @@ class SubmissionRepository extends ServiceEntityRepository
     }
 
     /**
+     * @return list<Submission>
+     */
+    public function findForUserAndModule(User $user, Module $module): array
+    {
+        return $this->createQueryBuilder('submission')
+            ->innerJoin('submission.assignment', 'assignment')
+            ->innerJoin('assignment.lesson', 'lesson')
+            ->andWhere('submission.user = :user')
+            ->andWhere('lesson.module = :module')
+            ->setParameter('user', $user)
+            ->setParameter('module', $module)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * @return list<string>
      */
     public function findCompletedAssignmentIdsForUserAndModule(User $user, Module $module): array

@@ -30,7 +30,7 @@
                         <header class="student-module-detail-header">
                             <div>
                                 <h2>{{ item.module.name }}</h2>
-                                <p>{{ item.completed }} van {{ item.total }} lessen voltooid · {{ item.completedAssignments }} van {{ item.totalAssignments }} opdrachten afgerond</p>
+                                <p>{{ item.completed }} van {{ item.total }} lessen met opdrachten voltooid · {{ item.completedAssignments }} van {{ item.totalAssignments }} opdrachten afgerond</p>
                             </div>
                             <form method="post" action="{{ path('app_student_progress_status', {studentId: student.id}) }}" class="student-status-form">
                                 <input type="hidden" name="moduleId" value="{{ item.module.id }}">
@@ -54,8 +54,12 @@
                                 <section class="student-lesson-detail">
                                     <div class="student-lesson-detail-heading">
                                         <h3>{{ lessonItem.lesson.name }}</h3>
-                                        {% if lessonItem.completed %}
-                                            <span class="badge text-bg-success">Les gestart</span>
+                                        {% if not lessonItem.trackable %}
+                                            <span class="badge text-bg-secondary">Geen opdrachten</span>
+                                        {% elseif lessonItem.completed %}
+                                            <span class="badge text-bg-success">Les voltooid</span>
+                                        {% elseif lessonItem.completedAssignments > 0 %}
+                                            <span class="badge text-bg-warning">Bezig</span>
                                         {% else %}
                                             <span class="badge text-bg-secondary">Niet gestart</span>
                                         {% endif %}

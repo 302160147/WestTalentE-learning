@@ -8,6 +8,7 @@ use App\Repository\ModuleRepository;
 use App\Repository\StudentprogressRepository;
 use App\Repository\SubmissionRepository;
 use App\Repository\UserRepository;
+use App\Service\StudentProgressCalculator;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -43,7 +44,7 @@ class StudentProgressController extends AbstractController
         int $studentId,
         UserRepository $userRepository,
         StudentprogressRepository $studentprogressRepository,
-        SubmissionRepository $submissionRepository
+        StudentProgressCalculator $studentProgressCalculator
     ): Response {
         $this->denyUnlessTeacherOrAdmin();
 
@@ -62,60 +63,17 @@ class StudentProgressController extends AbstractController
 
         $studentModules = [];
         foreach ($niveau?->getModules() ?? [] as $module) {
-            $completedAssignmentIds = array_fill_keys(
-                $submissionRepository->findCompletedAssignmentIdsForUserAndModule($student, $module),
-                true
-            );
-            $moduleLessons = [];
-            $completedLessonCount = 0;
-
-            foreach ($module->getLessons() as $lesson) {
-                $lessonAssignments = [];
-                foreach ($lesson->getAssignments() as $assignment) {
-                    $isCompleted = isset($completedAssignmentIds[(string) $assignment->getId()]);
-                    if ($isCompleted) {
-                        $lessonAssignments[] = [
-                            'question' => $assignment->getQuestion(),
-                            'completed' => true,
-                        ];
-                    } else {
-                        $lessonAssignments[] = [
-                            'question' => $assignment->getQuestion(),
-                            'completed' => false,
-                        ];
-                    }
-                }
-
-                $lessonCompleted = $submissionRepository->countForUserAndLesson($student, $lesson) > 0;
-                if ($lessonCompleted) {
-                    ++$completedLessonCount;
-                }
-
-                $moduleLessons[] = [
-                    'lesson' => $lesson,
-                    'completed' => $lessonCompleted,
-                    'assignments' => $lessonAssignments,
-                    'completedAssignments' => count(array_filter(
-                        $lessonAssignments,
-                        static fn (array $assignment): bool => $assignment['completed']
-                    )),
-                ];
-            }
-
-            $totalLessons = count($moduleLessons);
+            $moduleProgress = $studentProgressCalculator->calculate($student, $module);
             $progress = $progressByModule[$module->getId()] ?? null;
             $studentModules[] = [
                 'module' => $module,
-                'lessons' => $moduleLessons,
-                'completed' => $completedLessonCount,
-                'total' => $totalLessons,
-                'percentage' => $totalLessons > 0 ? (int) round($completedLessonCount / $totalLessons * 100) : 0,
+                'lessons' => $moduleProgress['lessons'],
+                'completed' => $moduleProgress['completed'],
+                'total' => $moduleProgress['total'],
+                'percentage' => $moduleProgress['percentage'],
                 'status' => $progress?->getStatus() ?? 'Nog niet gestart',
-                'completedAssignments' => count($completedAssignmentIds),
-                'totalAssignments' => array_sum(array_map(
-                    static fn (array $item): int => count($item['assignments']),
-                    $moduleLessons
-                )),
+                'completedAssignments' => $moduleProgress['completedAssignments'],
+                'totalAssignments' => $moduleProgress['totalAssignments'],
             ];
         }
 
@@ -132,6 +90,7 @@ class StudentProgressController extends AbstractController
         UserRepository $userRepository,
         ModuleRepository $moduleRepository,
         StudentprogressRepository $studentprogressRepository,
+        StudentProgressCalculator $studentProgressCalculator,
         EntityManagerInterface $entityManager
     ): Response {
         $this->denyUnlessTeacherOrAdmin();
@@ -174,9 +133,13 @@ class StudentProgressController extends AbstractController
                 ->setUser($student)
                 ->setModule($module)
                 ->setCompletedLesson(0)
-                ->setTotalLessons($module->getLessons()->count());
+                ->setTotalLessons(0);
         }
 
+        $moduleProgress = $studentProgressCalculator->calculate($student, $module);
+        $progress
+            ->setCompletedLesson($moduleProgress['completed'])
+            ->setTotalLessons($moduleProgress['total']);
         $progress->setStatus($status);
         $entityManager->persist($progress);
         $entityManager->flush();

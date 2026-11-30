@@ -21,24 +21,31 @@
                     </div>
                 </div>
                 <div class="row g-3 g-lg-4">
-                    <br>
-                    {% for options in assignments.answeroptions %}
-                        {% if  assignments.id  == options.assignment.id%}
-                            {% if options.isCorrect !== null %}
-                                <div class="border rounded">{{ submissions.answerText }}</div>
+                    <div class="col-12">
+                        {% if isCorrect is same as(true) %}
+                            <div class="answer-result answer-result-correct" role="status">
+                                <strong>Je hebt deze vraag goed beantwoord.</strong>
+                                <div>{{ submissions.answerText }}</div>
+                            </div>
+                        {% elseif isCorrect is same as(false) %}
+                            <div class="answer-result answer-result-incorrect" role="status">
+                                <strong>Jammer genoeg was jouw antwoord niet correct.</strong>
+                                <div>{{ submissions.answerText }}</div>
+                            </div>
+                        {% else %}
+                            <div class="answer-result answer-result-pending">
+                                <strong>Je antwoord</strong>
+                                <div>{{ submissions.answerText }}</div>
+                                <p>Deze vraag is nog niet nagekeken.</p>
+                            </div>
+                        {% endif %}
 
-                                {% if options.isCorrect == submissions.answerText %}
-                                    <div>Je heb deze vraag goed geantwoord</div>
-                                    {{ submissions.feedback }}
-                                {% elseif options.isCorrect !== submissions.answerText %}
-                                    <div>Jammer genoeg was jouw antwoord niet correct</div>
-                                    {{ submissions.feedback }}
-                                    {% else %}
-                                    <div>Er is nog geen feedback gegeven.</div>
-                                {% endif %}
+                        {% if submissions.feedback %}
+                            <p class="answer-feedback">{{ submissions.feedback }}</p>
+                        {% else %}
+                            <p class="answer-feedback">Er is nog geen feedback gegeven.</p>
                         {% endif %}
-                        {% endif %}
-                    {% endfor %}
+                    </div>
                 </div>
             </section>
         </div>

@@ -29,7 +29,7 @@
             <div class="row g-3 g-lg-4">
                 {% for lesson in module.lessons %}
                     <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-                        <a href="{{ path('app_lesson', {id: lesson.id}) }}" class="module-lesson-card">
+                        <a href="{{ path('app_lesson', {id: lesson.id}) }}" class="module-lesson-card{% if lessonResults[lesson.id] is defined %} module-lesson-card-{{ lessonResults[lesson.id] }}{% endif %}">
                             <div class="module-lesson-number" aria-hidden="true">
                                 {{ '%02d'|format(loop.index) }}
                             </div>
