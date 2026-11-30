@@ -75,6 +75,7 @@ class UserCrudController extends AbstractCrudController
 
         yield ChoiceField::new('roles')
             ->setLabel('rol')
+            ->allowMultipleChoices()
             ->renderAsBadges([
                 'ROLE_ADMIN' => 'danger',
                 'ROLE_EDITOR' => 'warning',
@@ -86,24 +87,4 @@ class UserCrudController extends AbstractCrudController
                 'Student' => 'ROLE_STUDENT',
             ]);
     }
-//    public static function getImportFields(?string $importSet = null): array
-//    {
-//        return [
-//            TextImportField::new('email'),
-//            ChoiceImportField::new('roles')
-//                ->setChoices([
-//                    'Teacher' => 'ROLE_TEACHER',
-//                    'Student' => 'ROLE_STUDENT',
-//                ]),
-//            TextImportField::new('password'),
-//            TextImportField::new('firstName'),
-//            TextImportField::new('lastName'),
-//            ChoiceImportField::new('niveau.id')
-//                ->setChoices([
-//                    'Niveau 2' => '2',
-//                    'Niveau 3' => '3',
-//                    'Niveau 4' => '4',
-//                ]),
-//        ];
-//    }
 }

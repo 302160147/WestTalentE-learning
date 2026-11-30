@@ -141,21 +141,6 @@ class MUserCrudController extends AbstractCrudController implements ImportFields
                 'Teacher' => 'ROLE_TEACHER',
                 'Student' => 'ROLE_STUDENT',
             ]);
-
-            yield ChoiceField::new('roles')
-                ->setLabel('rol')
-                ->allowMultipleChoices()
-                ->renderAsBadges([
-                    'ROLE_ADMIN' => 'danger',
-                    'ROLE_EDITOR' => 'warning',
-                    'ROLE_USER' => 'secondary',
-                ])
-                ->setChoices([
-                    'Admin' => 'ROLE_ADMIN',
-                    'Teacher' => 'ROLE_TEACHER',
-                    'Student' => 'ROLE_STUDENT',
-                ]);
-
     }
     public static function getImportFields(?string $importSet = null): array
     {
