@@ -305,7 +305,8 @@ CREATE TABLE `user` (
 --
 
 INSERT INTO `user` (`id`, `email`, `roles`, `password`, `first_name`, `is_verified`, `last_name`, `niveau_id`) VALUES
-(2, 'Joshua@gmail.com', '[\"ROLE_ADMIN\"]', '$2y$13$7jcCVOvsLJ5SBa.XZWeDruRv31oBDuBdwDEkJPvEC2crt27OpWUcO', 'Joshua', 0, 'Soebhag', 1);
+(2, 'Joshua@gmail.com', '[\"ROLE_ADMIN\"]', '$2y$13$7jcCVOvsLJ5SBa.XZWeDruRv31oBDuBdwDEkJPvEC2crt27OpWUcO', 'Joshua', 0, 'Soebhag', 1),
+(3, 'Test@gmail.com', '[\"ROLE_ADMIN\"]', '$2y$13$mHS9OTW3uRVSaO1GEafBtOtPpVtvT5x/I6lt8xD6s8MjNEJK3LyAa', 'test', 0, 'test', NULL);
 
 -- --------------------------------------------------------
 

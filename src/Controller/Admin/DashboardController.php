@@ -54,7 +54,8 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(SubmissionCrudController::class, 'Feedback', 'fa fa-check');
         yield MenuItem::linkTo(PageCrudController::class, 'pagina', 'fa fa-folder-open');
         yield MenuItem::linkTo(MUserCrudController::class, 'Importeer meerdere studenten', 'fa fa-users');
-
+        yield MenuItem::linkTo(HardWordsCrudController::class, 'Moeilijke woorden', 'fas fa-comment-alt');
+        yield MenuItem::linkTo(ChapterCrudController::class, 'Hoofdstuk', 'fas fa-file');
     }
 
     public function configureActions(): Actions

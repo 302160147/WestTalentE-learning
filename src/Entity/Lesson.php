@@ -52,12 +52,23 @@ class Lesson
     #[ORM\OneToMany(targetEntity: Page::class, mappedBy: 'lesson')]
     private Collection $pages;
 
+
+    /**
+     * @var Collection<int, HardWords>
+     */
+    #[ORM\OneToMany(targetEntity: HardWords::class, mappedBy: 'lesson')]
+    private Collection $hardWords;
+
+    #[ORM\ManyToOne(inversedBy: 'lesson')]
+    private ?Chapter $chapter = null;
+
     public function __construct()
     {
         $this->assignments = new ArrayCollection();
         $this->submissions = new ArrayCollection();
         $this->studentProgress = new ArrayCollection();
         $this->pages = new ArrayCollection();
+        $this->hardWords = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -233,6 +244,48 @@ class Lesson
                 $page->setLesson(null);
             }
         }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, HardWords>
+     */
+    public function getHardWords(): Collection
+    {
+        return $this->hardWords;
+    }
+
+    public function addHardWord(HardWords $hardWord): static
+    {
+        if (!$this->hardWords->contains($hardWord)) {
+            $this->hardWords->add($hardWord);
+            $hardWord->setLesson($this);
+        }
+
+        return $this;
+    }
+
+    public function removeHardWord(HardWords $hardWord): static
+    {
+        if ($this->hardWords->removeElement($hardWord)) {
+            // set the owning side to null (unless already changed)
+            if ($hardWord->getLesson() === $this) {
+                $hardWord->setLesson(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getChapter(): ?Chapter
+    {
+        return $this->chapter;
+    }
+
+    public function setChapter(?Chapter $chapter): static
+    {
+        $this->chapter = $chapter;
 
         return $this;
     }

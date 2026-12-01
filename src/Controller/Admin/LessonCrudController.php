@@ -4,6 +4,7 @@ namespace App\Controller\Admin;
 
 use App\Entity\Lesson;
 use App\Entity\Module;
+use App\Entity\Chapter;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
@@ -43,5 +44,10 @@ class LessonCrudController extends AbstractCrudController
         yield AssociationField::new('module')->autocomplete(
             callback: static fn (module $module): string => sprintf('%s', $module->getName()),
         );
+
+        yield AssociationField::new('chapter')->autocomplete(
+            callback: static fn (chapter $chapter): string => sprintf('%s', $chapter->getName()),
+        );
+
     }
 }

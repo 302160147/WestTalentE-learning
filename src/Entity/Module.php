@@ -40,10 +40,17 @@ class Module
     #[ORM\OneToMany(targetEntity: Studentprogress::class, mappedBy: 'module')]
     private Collection $studentProgress;
 
+    /**
+     * @var Collection<int, Chapter>
+     */
+    #[ORM\OneToMany(targetEntity: Chapter::class, mappedBy: 'module')]
+    private Collection $chapters;
+
     public function __construct()
     {
         $this->Lessons = new ArrayCollection();
         $this->studentProgress = new ArrayCollection();
+        $this->chapters = new ArrayCollection();
     }
 
     public function __toString(): string
@@ -157,6 +164,36 @@ class Module
             // set the owning side to null (unless already changed)
             if ($studentProgress->getModule() === $this) {
                 $studentProgress->setModule(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Chapter>
+     */
+    public function getChapters(): Collection
+    {
+        return $this->chapters;
+    }
+
+    public function addChapter(Chapter $chapter): static
+    {
+        if (!$this->chapters->contains($chapter)) {
+            $this->chapters->add($chapter);
+            $chapter->setModule($this);
+        }
+
+        return $this;
+    }
+
+    public function removeChapter(Chapter $chapter): static
+    {
+        if ($this->chapters->removeElement($chapter)) {
+            // set the owning side to null (unless already changed)
+            if ($chapter->getModule() === $this) {
+                $chapter->setModule(null);
             }
         }
 

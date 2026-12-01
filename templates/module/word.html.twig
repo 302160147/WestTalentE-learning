@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+
+
+{% block body %}
+    <main class="module-page">
+        <div class="container py-4 py-lg-5">
+
+
+            <header class="module-heading">
+                {% for module in modules %}
+                    <a href="{{ path('app_module', {niveau: module.niveau.id, module: module.id}) }}">
+                        Terug naar thema's
+                    </a>
+                {% endfor %}
+            </header>
+
+            <section aria-labelledby="lessons-heading">
+                    {{ chapters.name }}
+                <div class="container">
+                    <div class="row">
+                        {% for words in chapters.HardWords %}
+                            <div class="col-6 p-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h2 class="card-title">{{ words.name }}:</h2>
+                                        <div class="card-text">{{ words.description }}</div>
+                                    </div>
+                                </div>
+                                </div>
+                            <br>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+{% endblock %}

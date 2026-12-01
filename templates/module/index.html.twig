@@ -21,9 +21,11 @@
             </a>
         </header>
 
+        {% for chapter in chapters %}
+            {% if chapter.module.id == module.id %}
         <section aria-labelledby="lessons-heading">
             <div class="module-section-heading">
-                <h2 id="lessons-heading">Lessen</h2>
+                <h2 id="lessons-heading"> {{ chapter.name }}</h2>
             </div>
 
             <div class="row g-3 g-lg-4">
@@ -53,7 +55,15 @@
                     </div>
                 {% endfor %}
             </div>
+            <div>
+                <a href="{{ path('app_lesson_woorden', {
+                    module: module.id,
+                    id: chapter.id
+                }) }}">Moeilijke / Belangrijke woorden</a>
+            </div>
         </section>
+            {% endif %}
+        {% endfor %}
     </div>
 </main>
 {% endblock %}
