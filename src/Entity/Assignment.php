@@ -28,13 +28,13 @@ class Assignment
     /**
      * @var Collection<int, AnswerOption>
      */
-    #[ORM\OneToMany(targetEntity: AnswerOption::class, mappedBy: 'assignment')]
+    #[ORM\OneToMany(targetEntity: AnswerOption::class, mappedBy: 'assignment', cascade: ['remove']) ]
     private Collection $answerOptions;
 
     /**
      * @var Collection<int, Submission>
      */
-    #[ORM\OneToMany(targetEntity: Submission::class, mappedBy: 'assignment')]
+    #[ORM\OneToMany(targetEntity: Submission::class, mappedBy: 'assignment', cascade: ['remove'])]
     private Collection $submissions;
 
     public function __construct()
@@ -148,4 +148,5 @@ class Assignment
 
         return $this;
     }
+
 }
