@@ -123,11 +123,6 @@ class AnswerOptionCrudController extends AbstractCrudController
     ): Response {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
-//        $niveauChoices = [];
-//        foreach ($niveauRepository->findAll() as $niveau) {
-//            $niveauChoices[$niveau->getNiveau()] = $niveau->getId();
-//        }
-        $user = $this->getUser();
         return $workflow->confirm(
 
             $request,
