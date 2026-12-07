@@ -38,6 +38,6 @@ class PageCrudController extends AbstractCrudController
 
 
         yield AssociationField::new('lesson')
-            ->autocomplete(callback: static fn (Lesson $lesson): string => sprintf('%s', $lesson->getId()));
+            ->autocomplete(callback: static fn (Lesson $lesson): string => sprintf('%s', $lesson->getName()));
     }
 }
