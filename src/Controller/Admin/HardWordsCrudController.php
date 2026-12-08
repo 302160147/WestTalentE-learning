@@ -77,7 +77,6 @@ class HardWordsCrudController extends AbstractCrudController implements ImportFi
         return [
             TextImportField::new('name'),
             TextImportField::new('description'),
-            ChoiceImportField::new('chapter', 'chapter'),
         ];
     }
 
