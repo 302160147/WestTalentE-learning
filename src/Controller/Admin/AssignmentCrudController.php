@@ -23,7 +23,8 @@ class AssignmentCrudController extends AbstractCrudController
             ->onlyOnIndex();
 
         yield TextareaField::new('question')->renderAsHtml()
-            ->setLabel('Wat is de vraag');
+            ->setLabel('Wat is de vraag')
+            ->setHelp('Hier plaats je de vraag dat een student zal maken. Als voorbeeld: Waarom is het belangrijk om naar school te gaan? ');
 
         yield ChoiceField::new('questionType')->autocomplete()
             ->setLabel('Soort vraag')
@@ -36,10 +37,11 @@ class AssignmentCrudController extends AbstractCrudController
                 'Meerkeuze vraag' => 'Meerkeuze vraag',
                 'Open vraag' => 'Open vraag',
                 'Juist onjuist vraag' => 'Juist onjuist vraag',
-            ]);
+            ])
+            ->setHelp('Hier meld je wat voor soort vraag de nieuwe vraag zal zijn. De opties zijn: Meerkeuze, Open en Juist / onjuist. Als voorbeeld de vraag "Waarom is het belangrijk om naar school te gaan?" Kan mogelijk een open vraag of een meerkeuze vraag zijn. ');
 
         yield AssociationField::new('lesson')->autocomplete(
-            callback: static fn (lesson $module): string => sprintf('%s', $module->getName()),
-        );
+            callback: static fn (lesson $module): string => sprintf('%s', $module->getName()))
+            ->setHelp('De les die bij de nieuwe vraag hoort.');
     }
 }

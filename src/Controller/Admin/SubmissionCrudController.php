@@ -26,26 +26,34 @@ class SubmissionCrudController extends AbstractCrudController
             ->onlyOnIndex();
 
         yield TextField::new('answerText')
-            ->setLabel('antwoord');
+            ->setLabel('antwoord')
+            ->onlyOnIndex();
 
         yield TextField::new('isCorrect')
-            ->setLabel('is het goed?');
+            ->setLabel('is het goed?')
+            ->setHelp('Deze gedeelte is voornamelijk voor open vragen. Hier kan worden aangegeven of het goed is of niet. ');
 
         yield TextField::new('Feedback')
-            ->setLabel('feedback');
+            ->setLabel('feedback')
+            ->setHelp('Hier kan feedback gegeven worden voor de gemaakte opdracht. ');
 
-        yield DateField::new('submittedAt')->renderAsChoice();
+        yield DateField::new('submittedAt')->renderAsChoice()
+            ->onlyOnIndex();
 
         yield AssociationField::new('user')
-            ->autocomplete(callback: static fn (User $user): string => sprintf('%s', $user->getId()));
+            ->autocomplete(callback: static fn (User $user): string => sprintf('%s', $user->getId()))
+            ->onlyOnIndex();
 
         yield AssociationField::new('assignment')
-            ->autocomplete(callback: static fn (Assignment $assignment): string => sprintf('%s', $assignment->getId()));
+            ->autocomplete(callback: static fn (Assignment $assignment): string => sprintf('%s', $assignment->getId()))
+            ->onlyOnIndex();
 
         yield AssociationField::new('answerOption')
-            ->autocomplete(callback: static fn (AnswerOption $answeroption): string => sprintf('%s', $answeroption->getId()));
+            ->autocomplete(callback: static fn (AnswerOption $answeroption): string => sprintf('%s', $answeroption->getId()))
+            ->onlyOnIndex();
 
         yield AssociationField::new('lesson')
-            ->autocomplete(callback: static fn (Lesson $lesson): string => sprintf('%s', $lesson->getId()));
+            ->autocomplete(callback: static fn (Lesson $lesson): string => sprintf('%s', $lesson->getId()))
+            ->onlyOnIndex();
     }
 }

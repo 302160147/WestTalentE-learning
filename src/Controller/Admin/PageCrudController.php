@@ -24,20 +24,25 @@ class PageCrudController extends AbstractCrudController
             ->onlyOnIndex();
 
         yield TextField::new('title')
-            ->setLabel('Titel');
+            ->setLabel('Titel')
+            ->setHelp('De titel voor de nieuwe pagina. ');
 
         yield TextField::new('info')
-            ->setLabel('Informatie');
+            ->setLabel('Paragraaf.')
+            ->setHelp('Hier plaats je de paragraaf. Als voorbeeld 1.1 of paragraaf 1 ');
 
         yield TextareaField::new('content')
-            ->setLabel('Inhoud');
+            ->setLabel('Inhoud')
+            ->setHelp('Hier plaats je de inhoud van de pagina. Dat is voornamelijk de theorie die bij een paragraaf hoort.');
 
         yield ImageField::new('img')->setUploadDir('assets/images')
             ->setLabel('foto')
-            ->setBasePath('/images/');
+            ->setBasePath('/images/')
+            ->setHelp('Hier kan je een foto uploaden voor als de paragraaf een foto bevat.');
 
 
         yield AssociationField::new('lesson')
-            ->autocomplete(callback: static fn (Lesson $lesson): string => sprintf('%s', $lesson->getName()));
+            ->autocomplete(callback: static fn (Lesson $lesson): string => sprintf('%s', $lesson->getName()))
+            ->setHelp('De les waarvoor de nieuwe pagina is.');
     }
 }

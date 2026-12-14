@@ -32,14 +32,17 @@ class ModuleCrudController extends AbstractCrudController
             ->onlyOnIndex();
 
         yield TextField::new('name')
-            ->setLabel('Naam');
+            ->setLabel('Naam')
+            ->setHelp('De naam voor het nieuwe thema');
+
 
         yield AssociationField::new('vak')
-            ->autocomplete(callback: static fn (Vak $vak): string => sprintf('%s', $vak->getName()));
+            ->autocomplete(callback: static fn (Vak $vak): string => sprintf('%s', $vak->getName()))
+            ->setHelp('Hier kies je het vak dat bij het nieuwe thema hoort');
 
 
         yield AssociationField::new('niveau')
             ->autocomplete(callback: static fn (niveau $module): string => sprintf('%s', $module->getNiveau()))
-        ;
+            ->setHelp('Hier kies je het niveau dat bij het nieuwe thema hoort ');
     }
 }

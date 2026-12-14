@@ -52,7 +52,9 @@ class AnswerOptionCrudController extends AbstractCrudController
 
             if ($pageName === Crud::PAGE_NEW) {
                 yield ArrayField::new('bulkOptionTexts', 'optionText')
-                ->hideOnIndex();
+                    ->setLabel('De opties voor deze vraag.')
+                ->hideOnIndex()
+                    ->setHelp('Hier plaats je de opties voor een vraag.  Dit is voor de meerkeuze vragen en de juist/onjuist vragen.');
             } else {
                 yield TextField::new('optionText')
                     ->setLabel('Meerkeuze of juist/onjuist vraag opties');
@@ -64,7 +66,8 @@ class AnswerOptionCrudController extends AbstractCrudController
 
         yield AssociationField::new('assignment')
             ->autocomplete(callback: static fn (assignment $assignment): string => sprintf('%s', $assignment->getQuestion()),)
-            ->setRequired(true);
+            ->setRequired(true)
+            ->setHelp('Dit is de vraag waarvoor de opties zijn.');
     }
 
     public function persistEntity(EntityManagerInterface $entityManager, $entity): void

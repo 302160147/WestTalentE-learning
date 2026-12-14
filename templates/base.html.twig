@@ -53,6 +53,9 @@
                             <li class="nav-item">
                                 <a href="{{ path('app_profile') }}" class="nav-link site-nav-link{% if app.request.attributes.get('_route') starts with 'app_profile' %} active{% endif %}">Profiel</a>
                             </li>
+                            <li class="nav-item">
+                                <a href="{{ path('app_information') }}" class="nav-link site-nav-link{% if app.request.attributes.get('_route') starts with 'app_information' %} active{% endif %}">Informatie</a>
+                            </li>
                         {% endif %}
 
                         {% if app.user and 'ROLE_ADMIN' in app.user.roles %}
@@ -104,9 +107,9 @@
 
                 <div class="col-2">
                     <ul>
-                  
 
-                    
+
+
                 </div>
 
             </div>

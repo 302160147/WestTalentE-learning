@@ -24,6 +24,14 @@ final class HomeController extends AbstractController
         'vakken' => $vakken,
     ]);
     }
+    #[Route('/Informatie', name: 'app_information')]
+    public function information(): Response
+    {
+
+        return $this->render('home/information.html.twig',[
+
+        ]);
+    }
 
     #[IsGranted('IS_AUTHENTICATED_FULLY')]
     #[Route('/Profiel', name: 'app_profile')]

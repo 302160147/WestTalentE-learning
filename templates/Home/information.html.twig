@@ -1,0 +1,165 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}West Talent E-Learning information{% endblock %}
+
+{% block body %}
+    <main class="home-page">
+        <div class="container py-4 py-lg-5">
+            <header class="home-hero">
+                <div class="home-hero-copy">
+                    <p class="home-eyebrow">West Talent E-Learning</p>
+                    <h1>
+                            Welkom {% if app.user.firstName %} {{ app.user.firstName }}{% endif %}
+                    </h1>
+                    <p>
+                            Hier find je informatie over hoe de site werkt
+                    </p>
+                </div>
+            </header>
+
+            {% if app.user and 'ROLE_ADMIN' in app.user.roles %}
+                <p>Deze informatie vertelt over de admin pagina's en wat ze doen + hoe ze gebruikt kunnen worden.</p>
+                <p>Een belangrijke ding om te melden is dat Sommige delen van de pagina's in het Engels zijn. Die delen zijn in het Engels omdat ze direct van de code hun informatie pakken. En het code wordt normaal geschreven in het Engels. </p>
+            <section class="home-courses" aria-labelledby="courses-heading">
+                <div class="home-section-heading">
+                    <div>
+                        <h2 id="courses-heading">Thema</h2>
+                    </div>
+                </div>
+                <div class="row g-3 g-lg-4">
+                    <p>Als een admin een nieuwe thema wilt toevoegen kan dat via de Thema sectie op het dashboard dat links zichtbaar is. Wanneer de admin op die pagina komt zal dit gezien worden. </p>
+                    <p>Vanaf deze pagina kan een admin meerdere dingen doen. Eén van die dingen is zoeken naar thema's linksboven op het scherm. Hiermee kan een admin zoeken naar een specifieke thema. Dit is handig voor wanneer er veel thema's zijn.</p>
+                    <p>Verder kan een admin op de ... klikken om meer te doen voor een gekozen thema. Deze opties zijn edit, show en delete. Met de edit optie kan een admin die thema bewerken wanneer nodig is. Met show kan een admin de informatie zien van de gekozen thema. En met delete kan een admin de gekozen thema verwijderen.</p>
+                    <p>Links op het scherm zijn check boxes zichtbaar. Deze kunnen geselecteerd worden om meerdere thema's tegelijk te verwijderen.</p>
+                    <p>Als laatst voor deze scherm kan een admin op 'add module' klikken om een nieuwe thema te maken. Hiervoor wordt de admin naar een ander scherm gebracht.</p>
+                    <img src="{{ asset('/images/Module pagina.png') }}">
+                    <p>Wanneer een admin heeft gekozen om een nieuwe thema aan te maken komen ze op deze scherm. Hierop kunnen ze de delen van die nieuwe thema toevoegen. </p>
+                    <p>Op deze scherm kan de admin de naam van de nieuwe thema invoegen.  Het vak waarvoor de nieuwe thema gemaakt wordt. En als laatst het niveau voor de nieuwe thema.</p>
+                    <p>Wanneer de admin klaar is met het invullen van de benodigde informatie kunnen ze rechts boven op "create" klikken om het te maken. Of ze kunnen op "create and add another" klikken om de nieuwe thema toe te voegen en gelijk een nieuwe maken.</p>
+                    <img src="{{ asset('/images/Module maken.png') }}">
+                    <img src="{{ asset('/images/Module maken vak.png') }}">
+                    <img src="{{ asset('/images/Module maken niveau.png') }}">
+                </div>
+            </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Hoofdstuk</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Les</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Opdracht</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Vraag opties</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Pagina's</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Moeilijke woorden</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Feedback</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Gebruikers</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Importeer meerdere studenten</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+            {% endif %}
+            {% if app.user and 'ROLE_TEACHER' in app.user.roles %}
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <p class="home-eyebrow">Leergebieden</p>
+                            <h2 id="courses-heading">Onze vakken</h2>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+            {% endif %}
+            {% if app.user and 'ROLE_STUDENT' in app.user.roles %}
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <p class="home-eyebrow">Leergebieden</p>
+                            <h2 id="courses-heading">Onze vakken</h2>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 g-lg-4">
+
+                    </div>
+                </section>
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}

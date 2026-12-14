@@ -51,14 +51,16 @@ class HardWordsCrudController extends AbstractCrudController implements ImportFi
             ->onlyOnIndex();
 
         yield TextField::new('name')
-            ->setLabel('Naam');
+            ->setLabel('Naam')
+            ->setHelp('De naam van het moeilijke woord.');
 
         yield TextField::new('description')
-            ->setLabel('Betekenis');
+            ->setLabel('Betekenis')
+            ->setHelp('De betekenis van het moeilijke woord.');
 
         yield AssociationField::new('chapter')->autocomplete(
-            callback: static fn (chapter $chapter): string => sprintf('%s', $chapter->getName()),
-        );
+            callback: static fn (chapter $chapter): string => sprintf('%s', $chapter->getName()))
+            ->setHelp('Het hoofdstuk waarvan de moeilijke woord komt.');
     }
 
     public static function getImportFields(?string $importSet = null): array

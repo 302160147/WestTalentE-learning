@@ -101,18 +101,22 @@ class MUserCrudController extends AbstractCrudController implements ImportFields
 
         yield TextField::new('firstName')
             ->setLabel('Voornaam')
-            ->hideOnIndex();
+            ->hideOnIndex()
+            ->setHelp('De voornaam van de nieuwe student of docent.');
 
         yield TextField::new('lastName')
             ->setLabel('Achternaam')
-            ->hideOnIndex();
+            ->hideOnIndex()
+            ->setHelp('De achternaam van de nieuwe student of docent.');
 
         yield EmailField::new('email')
-            ->setLabel('email');
+            ->setLabel('email')
+            ->setHelp('De e-mail van de nieuwe student of docent.');
 
         yield AssociationField::new('niveau')
             ->setLabel('Niveau')
-            ->autocomplete();
+            ->autocomplete()
+            ->setHelp('Het niveau voor de nieuwe student.');
 
         yield TextField::new('password')
             ->setFormType(RepeatedType::class)
@@ -126,7 +130,8 @@ class MUserCrudController extends AbstractCrudController implements ImportFields
                 'mapped' => false,
             ])
             ->setRequired($pageName === Crud::PAGE_NEW)
-            ->onlyOnForms();
+            ->onlyOnForms()
+            ->setHelp('Het wachtwoord voor de nieuwe student of docent. Deze kunnen ze zelf later veranderen. ');
 
         yield ChoiceField::new('roles')
             ->setLabel('rol')
@@ -140,7 +145,8 @@ class MUserCrudController extends AbstractCrudController implements ImportFields
                 'Admin' => 'ROLE_ADMIN',
                 'Teacher' => 'ROLE_TEACHER',
                 'Student' => 'ROLE_STUDENT',
-            ]);
+            ])
+            ->setHelp('De rol voor de persoon die aangemaakt wordt. Hiermee kan aangegeven worden of iemand een student of docent is.');
     }
     public static function getImportFields(?string $importSet = null): array
     {

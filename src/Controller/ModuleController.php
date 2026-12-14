@@ -4,7 +4,6 @@ namespace App\Controller;
 
 use App\Entity\Module;
 use App\Entity\User;
-use App\Entity\HardWords;
 use App\Entity\Chapter;
 use App\Repository\ChapterRepository;
 use App\Repository\ModuleRepository;

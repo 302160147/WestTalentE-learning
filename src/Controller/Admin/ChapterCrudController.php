@@ -24,11 +24,11 @@ class ChapterCrudController extends AbstractCrudController
             ->onlyOnIndex();
 
         yield TextField::new('name')
-            ->setLabel('Naam');
+            ->setLabel('Naam')
+            ->setHelp('Het nieuwe hoofdstuk.');
 
         yield AssociationField::new('module')->autocomplete(
-            callback: static fn (module $module): string => sprintf('%s', $module->getName()),
-        );
-
+            callback: static fn (module $module): string => sprintf('%s', $module->getName()))
+            ->setHelp('Het thema dat bij deze nieuwe hoofdstuk hoort. ');
     }
 }

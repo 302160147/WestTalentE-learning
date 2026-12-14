@@ -33,21 +33,24 @@ class LessonCrudController extends AbstractCrudController
             ->onlyOnIndex();
 
         yield TextField::new('name')
-            ->setLabel('Naam');
+            ->setLabel('Naam')
+            ->setHelp('De naam voor de nieuwe les.');
 
         yield TextField::new('description')
-            ->setLabel('Beschrijving');
+            ->setLabel('Beschrijving')
+            ->setHelp('Een beschrijven van de les (Dit kan een korte beschrijving zijn of mogelijk de paragraaf. Een voorbeeld hiervan is 1.1).');
 
         yield TextareaField::new('contents')->renderAsHtml()
-            ->setLabel('Inhoud');
+            ->setLabel('Vragen')
+            ->setHelp('Hier kan je het aantal vragen voor de les vermelden. ');
 
         yield AssociationField::new('module')->autocomplete(
-            callback: static fn (module $module): string => sprintf('%s', $module->getName()),
-        );
+            callback: static fn (module $module): string => sprintf('%s', $module->getName()))
+            ->setHelp('De thema die bij de les hoort.');
 
         yield AssociationField::new('chapter')->autocomplete(
-            callback: static fn (chapter $chapter): string => sprintf('%s', $chapter->getName()),
-        );
+            callback: static fn (chapter $chapter): string => sprintf('%s', $chapter->getName()))
+            ->setHelp('Het hoofdstuk dat bij de les hoort.');
 
     }
 }
