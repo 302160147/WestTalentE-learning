@@ -22,6 +22,8 @@
         </header>
 
         {% for chapter in chapters %}
+{#            {{ chapter.module.id }}#}
+{#            {{ module.id }}#}
             {% if chapter.module.id == module.id %}
         <section aria-labelledby="lessons-heading">
             <div class="module-section-heading">
@@ -30,6 +32,8 @@
 
             <div class="row g-3 g-lg-4">
                 {% for lesson in module.lessons %}
+{#                    {{ lesson.chapter.id }}#}
+{#                    {{ chapter.id }}#}
                     {% if lesson.chapter.id == chapter.id %}
                     <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
                         <a href="{{ path('app_lesson', {id: lesson.id}) }}" class="module-lesson-card{% if lessonResults[lesson.id] is defined %} module-lesson-card-{{ lessonResults[lesson.id] }}{% endif %}">

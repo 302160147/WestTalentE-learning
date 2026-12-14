@@ -37,19 +37,20 @@ class TeacherDashboardController extends AbstractDashboardController
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('WestTalentE Learning');
+            ->setTitle('West Talent E-Learning');
     }
 
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
-        yield MenuItem::linkTo(TUserCrudController::class, 'Gebruikers', 'fa fa-users');
+        yield MenuItem::linkTo(TChapterCrudController::class, 'Hoofdstuk', 'fas fa-file');
         yield MenuItem::linkTo(TLessonCrudController::class, 'Lessen', 'fa fa-book');
         yield MenuItem::linkTo(TAssignmentCrudController::class, 'Opdrachten', 'fa fa-tags');
         yield MenuItem::linkTo(TAnswerOptionCrudController::class, 'Vragen', 'fa fa-tasks');
-        yield MenuItem::linkTo(TSubmissionCrudController::class, 'Feedback', 'fa fa-check');
         yield MenuItem::linkTo(TPageCrudController::class, 'pagina', 'fa fa-folder-open');
-
+        yield MenuItem::linkTo(THardWordsCrudController::class, 'Moeilijke woorden', 'fas fa-comment-alt');
+        yield MenuItem::linkTo(TSubmissionCrudController::class, 'Feedback', 'fa fa-check');
+        yield MenuItem::linkTo(TUserCrudController::class, 'Gebruikers', 'fa fa-users');
     }
     public function configureActions(): Actions
     {

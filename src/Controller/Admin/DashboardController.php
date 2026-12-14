@@ -46,16 +46,16 @@ class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
-        yield MenuItem::linkTo(UserCrudController::class, 'Gebruikers', 'fa fa-users');
         yield MenuItem::linkTo(ModuleCrudController::class, 'Thema', 'fa fa-folder');
+        yield MenuItem::linkTo(ChapterCrudController::class, 'Hoofdstuk', 'fas fa-file');
         yield MenuItem::linkTo(LessonCrudController::class, 'Lessen', 'fa fa-book');
         yield MenuItem::linkTo(AssignmentCrudController::class, 'Opdrachten', 'fa fa-tags');
         yield MenuItem::linkTo(AnswerOptionCrudController::class, 'Vragen', 'fa fa-tasks');
-        yield MenuItem::linkTo(SubmissionCrudController::class, 'Feedback', 'fa fa-check');
-        yield MenuItem::linkTo(PageCrudController::class, 'pagina', 'fa fa-folder-open');
-        yield MenuItem::linkTo(MUserCrudController::class, 'Importeer meerdere studenten', 'fa fa-users');
+        yield MenuItem::linkTo(PageCrudController::class, "Pagina's", 'fa fa-folder-open');
         yield MenuItem::linkTo(HardWordsCrudController::class, 'Moeilijke woorden', 'fas fa-comment-alt');
-        yield MenuItem::linkTo(ChapterCrudController::class, 'Hoofdstuk', 'fas fa-file');
+        yield MenuItem::linkTo(SubmissionCrudController::class, 'Feedback', 'fa fa-check');
+        yield MenuItem::linkTo(UserCrudController::class, 'Gebruikers', 'fa fa-users');
+        yield MenuItem::linkTo(MUserCrudController::class, 'Importeer meerdere studenten', 'fa fa-users');
     }
 
     public function configureActions(): Actions

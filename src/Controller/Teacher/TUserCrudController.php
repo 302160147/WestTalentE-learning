@@ -32,7 +32,21 @@ class TUserCrudController extends AbstractCrudController
             ->setLabel('Naam');
 
         yield EmailField::new('email')
-            ->setLabel('email');
+            ->setLabel('Email');
+
+        yield ChoiceField::new('roles')
+            ->setLabel('rol')
+            ->allowMultipleChoices()
+            ->renderAsBadges([
+                'ROLE_ADMIN' => 'danger',
+                'ROLE_TEACHER' => 'warning',
+                'ROLE_USER' => 'secondary',
+            ])
+            ->setChoices([
+                'Admin' => 'ROLE_ADMIN',
+                'Teacher' => 'ROLE_TEACHER',
+                'Student' => 'ROLE_STUDENT',
+            ]);
     }
 
     public function configureActions(Actions $actions): Actions

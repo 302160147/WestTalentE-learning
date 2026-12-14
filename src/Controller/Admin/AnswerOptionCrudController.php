@@ -59,7 +59,8 @@ class AnswerOptionCrudController extends AbstractCrudController
             }
 
         yield TextareaField::new('isCorrect')
-            ->setLabel('Wat is het goede antwoord');
+            ->setLabel('Wat is het goede antwoord')
+            ->onlyOnIndex();
 
         yield AssociationField::new('assignment')
             ->autocomplete(callback: static fn (assignment $assignment): string => sprintf('%s', $assignment->getQuestion()),)
