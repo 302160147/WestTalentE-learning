@@ -42,18 +42,18 @@ class SubmissionCrudController extends AbstractCrudController
 
         yield AssociationField::new('user')
             ->autocomplete(callback: static fn (User $user): string => sprintf('%s', $user->getId()))
-            ->onlyOnIndex();
+            ->hideWhenUpdating();
 
         yield AssociationField::new('assignment')
             ->autocomplete(callback: static fn (Assignment $assignment): string => sprintf('%s', $assignment->getId()))
-            ->onlyOnIndex();
+            ->hideWhenUpdating();
 
         yield AssociationField::new('answerOption')
             ->autocomplete(callback: static fn (AnswerOption $answeroption): string => sprintf('%s', $answeroption->getId()))
-            ->onlyOnIndex();
+            ->hideWhenUpdating();
 
         yield AssociationField::new('lesson')
             ->autocomplete(callback: static fn (Lesson $lesson): string => sprintf('%s', $lesson->getId()))
-            ->onlyOnIndex();
+            ->hideWhenUpdating();
     }
 }
