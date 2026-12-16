@@ -19,6 +19,9 @@
 
             {% if app.user and 'ROLE_ADMIN' in app.user.roles %}
                 <p>Deze informatie vertelt over de admin pagina's en wat ze doen + hoe ze gebruikt kunnen worden.</p>
+                <a href="{{ path('admin') }}" class="btn profile-primary-btn">
+                    Klik hier om naar de admin pagina's
+                </a>
                 <p>Een belangrijke ding om te melden is dat Sommige delen van de pagina's in het Engels zijn. Die delen zijn in het Engels omdat ze direct van de code hun informatie pakken. En het code wordt normaal geschreven in het Engels. </p>
             <section class="home-courses" aria-labelledby="courses-heading">
                 <div class="home-section-heading">
@@ -262,16 +265,215 @@
                 </section>
             {% endif %}
             {% if app.user and 'ROLE_TEACHER' in app.user.roles %}
+                <p>Deze informatie vertelt over de docent pagina's en wat ze doen + hoe ze gebruikt kunnen worden.</p>
+                <a href="{{ path('teacher') }}" class="btn profile-primary-btn">
+                    Klik hier om naar de docent admin pagina's
+                </a>
+                <p>Een belangrijke ding om te melden is dat Sommige delen van de pagina's in het Engels zijn. Die delen zijn in het Engels omdat ze direct van de code hun informatie pakken. En het code wordt normaal geschreven in het Engels. </p>
                 <section class="home-courses" aria-labelledby="courses-heading">
                     <div class="home-section-heading">
                         <div>
-                            <p class="home-eyebrow">Leergebieden</p>
-                            <h2 id="courses-heading">Onze vakken</h2>
+                            <h2 id="courses-heading">Hoofdstuk</h2>
                         </div>
                     </div>
-
                     <div class="row g-3 g-lg-4">
-
+                        <p>Als een docent een nieuwe hoofdstuk wilt toevoegen kan dat via de Hoofdstuk sectie op het dashboard dat links zichtbaar is. Wanneer de docent op die pagina komt zal dit gezien worden.</p>
+                        <p>Vanaf deze pagina kan een docent meerdere dingen doen. Eén van die dingen is zoeken naar hoofdstukken linksboven op het scherm. Hiermee kan een docent zoeken naar een specifieke hoofdstuk. Dit is handig voor wanneer er veel hoofdstukken zijn.</p>
+                        <p>Verder kan een docent op de ... klikken om meer te doen voor een gekozen thema. Deze opties zijn edit, show en delete. Met de edit optie kan een docent die hoofdstuk bewerken wanneer nodig is. Met show kan een docent de informatie zien van de gekozen hoofdstuk. En met delete kan een docent de gekozen hoofdstuk verwijderen. </p>
+                        <p>Links op het scherm zijn check boxes zichtbaar. Deze kunnen geselecteerd worden om meerdere hoofdstukken tegelijk te verwijderen.</p>
+                        <p>Als laatst voor deze scherm kan een docent op 'add chapter' klikken om een nieuwe hoofdstuk te maken. Hiervoor wordt de docent naar een ander scherm gebracht.</p>
+                        <img src="{{ asset('/images/Hoofdstuk pagina T.png') }}">
+                        <p>Wanneer een docent heeft gekozen om een nieuwe hoofdstuk aan te maken komen ze op deze scherm. Hierop kunnen ze de delen van de nieuwe hoofdstuk toevoegen.</p>
+                        <img src="{{ asset('/images/Hoofdstuk maken.png') }}">
+                        <p>Op deze scherm kan de docent de naam van de nieuwe hoofdstuk invoegen. En het thema voor de nieuwe hoofdstuk.</p>
+                        <p>Wanneer de docent klaar is met het invullen van de benodigde informatie kunnen ze rechts boven op "create" klikken om het te maken. Of ze kunnen op "create and add another" klikken om de nieuwe hoofdstuk toe te voegen en gelijk een nieuwe maken.</p>
+                        <img src="{{ asset('/images/hoofdstuk maken thema.png') }}">
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Les</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+                        <p>Als een docent een nieuwe les wilt toevoegen kan dat via de lessen sectie op het dashboard dat links zichtbaar is. Wanneer de docent op die pagina komt zal dit gezien worden.</p>
+                        <p>Vanaf deze pagina kan een docent meerdere dingen doen. Eén van die dingen is zoeken naar lessen linksboven op het scherm. Hiermee kan een docent zoeken naar een specifieke les. Dit is handig voor wanneer er veel lessen zijn.</p>
+                        <p>Verder kan een docent op de ... klikken om meer te doen voor een gekozen les. Deze opties zijn edit, show en delete. Met de edit optie kan een docent die les bewerken wanneer nodig is. Met show kan een docent de informatie zien van de gekozen les. En met delete kan een docent de gekozen les verwijderen.</p>
+                        <p>Links op het scherm zijn check boxes zichtbaar. Deze kunnen geselecteerd worden om meerdere lessen tegelijk te verwijderen.</p>
+                        <p>Als laatst voor deze scherm kan een docent op 'add lesson klikken om een nieuwe les te maken. Hiervoor wordt de docent naar een ander scherm gebracht.</p>
+                        <img src="{{ asset('/images/Les pagina T.png') }}">
+                        <p>Wanneer een docent heeft gekozen om een nieuwe les aan te maken komen ze op deze scherm. Hierop kunnen ze de delen van de nieuwe les toevoegen</p>
+                        <img src="{{ asset('/images/Les maken T.png') }}">
+                        <p>Op deze scherm kan de docent de naam van de nieuwe les invoegen. Een korte beschrijving van de nieuwe les toevoegen. Het kan ook de paragraaf nummer zijn. Toevoegen hoeveel vragen een les heeft. Het thema waarvoor de nieuwe les gemaakt wordt. En als laatst het Hoofdstuk voor de nieuwe les.</p>
+                        <p>Wanneer de docent klaar is met het invullen van de benodigde informatie kunnen ze rechts boven op "create" klikken om het te maken. Of ze kunnen op "create and add another" klikken om de nieuwe les toe te voegen en gelijk een nieuwe maken.</p>
+                        <img src="{{ asset('/images/Les maken thema.png') }}">
+                        <img src="{{ asset('/images/Les maken hoofdstuk.png') }}">
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Opdracht</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+                        <p>Als een docent een nieuwe opdracht wilt toevoegen kan dat via de Opdrachten sectie op het dashboard dat links zichtbaar is. Wanneer de docent op die pagina komt zal dit gezien worden.</p>
+                        <p>Vanaf deze pagina kan een docent meerdere dingen doen. Eén van die dingen is zoeken naar opdrachten linksboven op het scherm. Hiermee kan een docent zoeken naar een specifieke opdracht. Dit is handig voor wanneer er veel opdrachten zijn.</p>
+                        <p>Verder kan een docent op de ... klikken om meer te doen voor een gekozen opdracht. Deze opties zijn edit, show en delete. Met de edit optie kan een docent die opdracht bewerken wanneer nodig is. Met show kan een docent de informatie zien van de gekozen opdracht. En met delete kan een docent de gekozen opdracht verwijderen.</p>
+                        <p>Links op het scherm zijn check boxes zichtbaar. Deze kunnen geselecteerd worden om meerdere opdrachten tegelijk te verwijderen.</p>
+                        <p>Als laatst voor deze scherm kan een docent op 'add Assignment' klikken om een nieuwe opdracht te maken. Hiervoor wordt de docent naar een ander scherm gebracht.</p>
+                        <img src="{{ asset('/images/Opdracht pagina T.png') }}">
+                        <p>Wanneer een docent heeft gekozen om een nieuwe opdracht aan te maken komen ze op deze scherm. Hierop kunnen ze de delen van de nieuwe opdracht toevoegen.</p>
+                        <img src="{{ asset('/images/Opdracht maken.png') }}">
+                        <p>Op deze scherm kan de docent de naam van de nieuwe opdracht invoegen. Invoegen wat voor soort vraag het is. En als laatst de les waarvoor de nieuwe opdracht is.</p>
+                        <p>Wanneer de docent klaar is met het invullen van de benodigde informatie kunnen ze rechts boven op "create" klikken om het te maken. Of ze kunnen op "create and add another" klikken om de nieuwe opdracht toe te voegen en gelijk een nieuwe maken.</p>
+                        <img src="{{ asset('/images/Opdracht maken soort.png') }}">
+                        <img src="{{ asset('/images/Opdracht maken les.png') }}">
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Vraag opties</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+                        <p>Als een docent de opties voor een vraag wilt toevoegen kan dat via de Vraag opties sectie op het dashboard dat links zichtbaar is. Wanneer de docent op die pagina komt zal dit gezien worden.</p>
+                        <p>Vanaf deze pagina kan een docent meerdere dingen doen. Eén van die dingen is zoeken naar vraag opties linksboven op het scherm. Hiermee kan een docent zoeken naar een specifieke vraag optie. Dit is handig voor wanneer er veel vraag opties zijn.</p>
+                        <p>Verder kan een docent op de ... klikken om meer te doen voor een gekozen vraag optie. Deze opties zijn edit, show en delete. Met de edit optie kan een docent die vraag optie bewerken wanneer nodig is. Met show kan een docent de informatie zien van de gekozen vraag optie. En met delete kan een docent de gekozen vraag optie verwijderen.</p>
+                        <p>Links op het scherm zijn check boxes zichtbaar. Deze kunnen geselecteerd worden om meerdere vraag opties tegelijk te verwijderen of bewerken. Later in deze gedeelte vertel ik verder over hoe het bewerken werkt.</p>
+                        <p>Als laatst voor deze scherm kan een docent op 'add AnswerOption' klikken om een nieuwe vraag optie te maken. Hiervoor wordt de docent naar een ander scherm gebracht.</p>
+                        <img src="{{ asset('/images/Vraag pagina T.png') }}">
+                        <p>Wanneer een docent heeft gekozen om een nieuwe vraag optie aan te maken komen ze op deze scherm. Hierop kunnen ze de delen van de nieuwe vraag optie toevoegen.</p>
+                        <img src="{{ asset('/images/Vraag opties maken.png') }}">
+                        <p>Het scherm voor nieuwe vraag opties is 1 van de meerdere schermen en delen die erg anders zijn. Dit is voornamelijk door de stappen die gedaan moeten worden om vraag opties toe te voegen.</p>
+                        <p>Een docent kan een optie toevoegen door op "add a new item" te klikken. Wanneer dat is gedaan krijgt de docent de mogelijkheid om een optie in te voeren. Daarna kunnen ze weer op "add a new item" om nog een optie toe te voegen totdat alle opties toegevoegd zijn die ze nodig hebben. Als nodig is kunnen ze rechts op de vuilnisbak klikken om 1 optie te verwijderen. </p>
+                        <p>Nadat een docent alle opties voor een meerkeuze vraag of een juist/onjuist vraag heeft ingevuld. Kunnen ze selecteren voor welke vraag de vraag opties zijn. Iets dat handig is om te melden is dat het ook een zoekbalk is. Dus als er veel vragen zijn kan je de balk gebruiken om de juiste vraag te zoeken zodat je niet hoeft te scrollen tot je het vindt. </p>
+                        <p>Nadat alles is ingevuld en geselecteerd kan de docent op "create" klikken om de vraag opties toe te voegen. En als nodig is kan een docent op "create and add another" klikken de vraag opties toe te voegen en daarna gelijk meer maken. </p>
+                        <img src="{{ asset('/images/Vraag opties maken j.png') }}">
+                        <img src="{{ asset('/images/Vraag opties maken m.png') }}">
+                        <img src="{{ asset('/images/Vraag opties maken opdracht.png') }}">
+                        <p>Nadat de nieuwe vraag opties zijn toegevoegd komt de docent terug op het begin scherm voor vraag opties. Wanneer ze terug zijn kunnen ze zoeken naar de nieuwe toegevoegde vraag opties met de zoek balk. Of ze kunnen rechtsonder doorklikken naar de volgende rij om ze zo te vinden. Wanneer nieuwe vraag opties worden toegevoegd worden ze achter geplaatst. Als voorbeeld volgens de foto: Als ik nieuwe vraag opties toe voeg worden ze geplaatst op pagina 37 of verder. Hierdoor kan ik de nieuwe opties snel vinden. </p>
+                        <img src="{{ asset('/images/Vraag opties voorbeeld.png') }}">
+                        <p>Nadat de nieuwe vraag opties zijn gevonden zal je merken dat voor het gedeelte, wat is het goede antwoord, er null staat. Dit is omdat het eerst nog ingevuld moet worden. Vanwege de manier dat gebruikt wordt om meerdere vraag opties tegelijk toe te voegen kan je niet gelijk zeggen wat het goede antwoord is. Hiervoor bestaat de bulk edit optie.</p>
+                        <p>Met de check boxen die links te zien zijn kan een docent meerdere vraag opties aanvinken om ze te bewerken. Nadat alle vraag opties met "null" zijn aangevinkt kan de docent rechtsboven op "bulk edit" klikken om ze allemaal te bewerken. Mogelijk moet je daarna op "proceed" klikken of mogelijk gebeurt het automatisch. </p>
+                        <img src="{{ asset('/images/Vraag opties bulk edit.png') }}">
+                        <p>Daarna wordt de docent gebracht naar een andere pagina waarop ze kunnen selecteren of de aangevinkte vraag opties goed zijn of niet. Het is belangrijk om de "change this field" check box aan te vinken. Het is handig om eerst alle vraag opties met "null" aan te vinken om ze te bewerken en dan allemaal om te zetten naar "dit is het foute antwoordt". Nadat dit is gedaan kan de docent op "review changes" klikken om door te gaan.</p>
+                        <img src="{{ asset('/images/Vraag opties bulk edit f.png') }}">
+                        <img src="{{ asset('/images/Vraag opties bulk edit g.png') }}">
+                        <p>Op deze pagina kan er gezien worden hoeveel opties are veranderd worden en naar wat ze veranderd worden. Een belangrijke ding om te melden is dat 0 = deze optie is het foute antwoord. En 1 = deze optie is het goede antwoord. Vanaf deze punt kan de docent op "apply changes to X records" klikken om de geselecteerde vraag opties te bewerken. Of ze kunnen op "back to editing" klikken om 1 scherm terug te gaan. Als het toch niet nodig is kan de docent op "cancel" klikken om het te stoppen.</p>
+                        <img src="{{ asset('/images/Vraag opties bulk edit review.png') }}">
+                        <p>Als alles goed is gegaan zijn alle "nulls" veranderd naar 0. Nu kan de docent hetzelfde doen maar nu voor het goede antwoord. De docent kan nu alle goede antwoorden aanvinken en met bulk edit ze omzetten van 0 naar 1. </p>
+                        <p>Nu een korte herhaling. Nadat alle nieuwe vraag opties zijn toegevoegd kan de docent ze aanvinken om alle "nulls" te veranderen naar 0 met bulk edit. En daarna alle goede vragen veranderen naar 1 via dezelfde manier.</p>
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Pagina's</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+                        <p>Als een docent een nieuwe pagina wilt toevoegen kan dat via de Pagina's sectie op het dashboard dat links zichtbaar is. Wanneer de docent op die pagina komt zal dit gezien worden.</p>
+                        <p>Vanaf deze pagina kan een docent meerdere dingen doen. Eén van die dingen is zoeken naar pagina's linksboven op het scherm. Hiermee kan een docent zoeken naar een specifieke pagina. Dit is handig voor wanneer er veel pagina's zijn.</p>
+                        <p>Verder kan een docent op de ... klikken om meer te doen voor een gekozen pagina. Deze opties zijn edit, show en delete. Met de edit optie kan een docent die pagina bewerken wanneer nodig is. Met show kan een docent de informatie zien van de gekozen pagina. En met delete kan een docent de gekozen pagina verwijderen.</p>
+                        <p>Links op het scherm zijn check boxes zichtbaar. Deze kunnen geselecteerd worden om meerdere pagina's tegelijk te verwijderen.</p>
+                        <p>Als laatst voor deze scherm kan een docent op 'add Page' klikken om een nieuwe pagina te maken. Hiervoor wordt de docent naar een ander scherm gebracht</p>
+                        <img src="{{ asset('/images/Pagina pagina T.png') }}">
+                        <p>Wanneer een docent heeft gekozen om een nieuwe pagina aan te maken komen ze op deze scherm. Hierop kunnen ze de delen van de nieuwe pagina toevoegen</p>
+                        <img src="{{ asset('/images/Pagina maken.png') }}">
+                        <p>Op deze scherm kan de docent de naam van de nieuwe pagina invoegen. Invoegen wat de paragraaf is voor de nieuwe pagina. De inhoud van de nieuwe pagina, dus de theorie die een student kan lezen. Er is ook de mogelijkheid om 1 foto toe te voegen. En als laatst de les waarvoor de nieuwe pagina is.</p>
+                        <p>Wanneer de docent klaar is met het invullen van de benodigde informatie kunnen ze rechts boven op "create" klikken om het te maken. Of ze kunnen op "create and add another" klikken om de nieuwe pagina toe te voegen en gelijk een nieuwe maken.</p>
+                        <img src="{{ asset('/images/Pagina maken les.png') }}">
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Moeilijke woorden</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+                        <p>Als een docent een nieuwe moeilijke woordt wilt toevoegen kan dat via de Moeilijke woorden sectie op het dashboard dat links zichtbaar is. Wanneer de docent op die pagina komt zal dit gezien worden.</p>
+                        <p>Vanaf deze pagina kan een docent meerdere dingen doen. Eén van die dingen is zoeken naar moeilijke woorden linksboven op het scherm. Hiermee kan een docent zoeken naar een specifieke moeilijke woord. Dit is handig voor wanneer er veel moeilijke woorden zijn.</p>
+                        <p>Verder kan een docent op de ... klikken om meer te doen voor een gekozen moeilijke woord. Deze opties zijn edit, show en delete. Met de edit optie kan een docent die moeilijke woord bewerken wanneer nodig is. Met show kan een docent de informatie zien van de gekozen moeilijke woord. En met delete kan een docent de gekozen moeilijke woord verwijderen.</p>
+                        <p>Links op het scherm zijn check boxes zichtbaar. Deze kunnen geselecteerd worden om meerdere vraag opties tegelijk te verwijderen of bewerken. Later in deze gedeelte vertel ik verder over hoe het bewerken werkt.</p>
+                        <p>Als laatst voor deze scherm kan een docent op 'add HardWords' klikken om een nieuwe moeilijke woord te maken. Hiervoor wordt de docent naar een ander scherm gebracht. Naast die knop is de import optie. Hoe de import werk kom ik later op terug.</p>
+                        <img src="{{ asset('/images/Moeilijke woorden pagina T.png') }}">
+                        <p>Wanneer een docent heeft gekozen om een nieuwe moeilijke woord aan te maken komen ze op deze scherm. Hierop kunnen ze de delen van de nieuwe moeilijke woord toevoegen</p>
+                        <img src="{{ asset('/images/Moeilijke woorden maken.png') }}">
+                        <p>Op deze scherm kan de docent de naam van de nieuwe moeilijke woord invoegen. De betekenis van het woord. En de hoofdstuk waarvoor de nieuwe moeilijke woord wordt gemaakt wordt.</p>
+                        <p>Wanneer de docent klaar is met het invullen van de benodigde informatie kunnen ze rechts boven op "create" klikken om het te maken. Of ze kunnen op "create and add another" klikken om de nieuwe moeilijke woord toe te voegen en gelijk een nieuwe maken.</p>
+                        <img src="{{ asset('/images/Moeilijke woorden maken hoofdstuk.png') }}">
+                        <p>Een andere manier om moeilijke woorden in te voegen is met de import optie dat rechtsboven is. Met die optie wordt de docent naar een ander scherm gebracht waarop meerdere moeilijke woorden toegevoegd kunnen worden. </p>
+                        <img src="{{ asset('/images/Moeilijke woorden import.png') }}">
+                        <p>Wanneer de docent op het nieuwe scherm komt kunnen ze zien dat ze een CSV-bestand kunnen toevoegen. Een CSV-bestand wordt gebruikt om het systeem voor het invoegen dat gebruikt. Je kan een CSV-bestand krijgen door een Excel bestand op te slaan als een CSV-bestand. De correcte optie voor dit is zichtbaar in de volgende foto. </p>
+                        <img src="{{ asset('/images/Moeilijke woorden CSV.png') }}">
+                        <p>Voor het Excel bestand plaats je in kolom A het woord. En in kolom B wat het wordt betekent.</p>
+                        <img src="{{ asset('/images/Moeilijke woorden excel.png') }}">
+                        <p>Wanneer de docent het CSV-bestand klaar heeft kunnen ze het toevoegen op de pagina. Daarna kan de docent op "Preview CSV" klikken om het bestand te bekijken en checken of het goed is. Als alles goed is gegaan kan de docent op "confirm import" om de woorden in te voegen. Een belangrijke ding dat ik moet melden is dat je maximaal 20 woorden per keer kan doen. Maar je kan meer dan 20 in het bestand plaatsen. Dus als het bestand 60 woorden bevat doet het alleen maar de eerste 20. Daarna kan je de eerste 20 woorden in het bestand verwijderen en het daarna weer toevoegen om de volgende 20 te doen. </p>
+                        <img src="{{ asset('/images/Moeilijke woorden import bestand.png') }}">
+                        <p>Nadat de nieuwe moeilijke woorden zijn toegevoegd via de import optie kan de docent het nog een keer doen of links op de Moeilijke woorden optie klikken om terug te gaan. Wanneer ze terug zijn kunnen ze zoeken naar de nieuwe toegevoegde moeilijke woorden met de zoek balk. Of ze kunnen rechtsonder doorklikken naar de volgende rij om ze zo te vinden. Wanneer nieuwe moeilijke woorden worden toegevoegd worden ze achter geplaatst. Als voorbeeld volgens de foto: Als ik nieuwe moeilijke woorden toe voeg worden ze geplaatst op pagina 21 of verder. Hierdoor kan ik de nieuwe opties snel vinden. </p>
+                        <img src="{{ asset('/images/Moeilijke woorden voorbeeld.png') }}">
+                        <p>Nadat de nieuwe moeilijke woorden zijn gevonden zal je merken dat voor het gedeelte, chapter (hoofdstuk), er null staat. Dit is omdat het eerst nog ingevuld moet worden. Vanwege de manier dat gebruikt wordt om meerdere moeilijke woorden tegelijk toe te voegen kan je niet gelijk zeggen bij welke hoofdstuk het hoort. Hiervoor bestaat de bulk edit optie.</p>
+                        <p>Met de check boxen die links te zien zijn kan een docent meerdere moeilijke woorden aanvinken om ze te bewerken. Nadat alle vraag opties met "null" zijn aangevinkt kan de docent rechtsboven op "bulk edit" klikken om ze allemaal te bewerken. Mogelijk moet je daarna op "proceed" klikken of mogelijk gebeurt het automatisch. </p>
+                        <img src="{{ asset('/images/Moeilijke woorden bulk edit.png') }}">
+                        <p>Daarna wordt de docent gebracht naar een andere pagina waarop ze kunnen selecteren voor welke hoofdstuk de moeilijke woorden zijn. Het is belangrijk om de "change this field" check box aan te vinken. Nadat dit is gedaan kan de docent op "review changes" klikken om door te gaan.</p>
+                        <img src="{{ asset('/images/Moeilijke woorden bulk edit hoofdstuk.png') }}">
+                        <p>Op deze pagina kan er gezien worden hoeveel opties are veranderd worden en naar wat ze veranderd worden. Een belangrijke ding om te melden is dat het op deze scherm de ID van een hoofdstuk laat zien. Vanaf deze punt kan de docent op "apply changes to X records" klikken om de geselecteerde moeilijke woorden te bewerken. Of ze kunnen op "back to editing" klikken om 1 scherm terug te gaan. Als het toch niet nodig is kan de docent op "cancel" klikken om het te stoppen.</p>
+                        <img src="{{ asset('/images/Moeilijke woorden bulk edit review.png') }}">
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Feedback</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+                        <p>Dit is minder belangrijk voor de docent maar ook hun hebben de mogelijkheid om feedback te geven op lessen die studenten hebben gemaakt. Om dit de doen kunnen ze op de Feedback optie links klikken. </p>
+                        <p>Wanneer ze op de feedback pagina zijn kunnen ze zien wat studenten hebben opgestuurd. De optie voor "add Submission" is rechts boven zichtbaar maar er is geen reden om dat te gebruiken.</p>
+                        <p>De docent kan op de ... klikken om drie opties te krijgen. Met edit kan de docent feedback geven en/of aangeven of de vraag goed gemaakt is of niet. Met show kan een docent informatie zien van de gekozen ingeleverde vraag. En met delete kunnen ze een ingeleverde vraag verwijderen voor wanneer en vroeg niet goed is een de docent wil de student nog een kans geven om het opnieuw te doen. </p>
+                        <p>Dus met de edit optie kan de docent feedback geven en aangeven of iets goed gemaakt is of niet. Dit is voornamelijk voor open vragen maar de antwoorden voor meerkeuze vragen en juist/onjuist vragen zijn ook zichtbaar. Maar beide hoeven niet feedback te krijgen en hebben hun eigen manier om aan te geven of iets goed is of niet. </p>
+                        <img src="{{ asset('/images/Feedback pagina T.png') }}">
+                        <img src="{{ asset('/images/Feedback maken.png') }}">
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Gebruikers</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+                        <p>Vanaf deze pagina kan een docent meerdere dingen doen. Eén van die dingen is zoeken naar gebruikers linksboven op het scherm. Hiermee kan een docent zoeken naar een specifieke gebruiker. Dit is handig voor wanneer er veel gebruikers zijn.</p>
+                        <p>Verder kan een docent op de ... klikken om meer te doen voor een gekozen gebruiker. Deze optie is show. Met show kan een docent de informatie zien van de gekozen gebruiker.</p>
+                        <img src="{{ asset('/images/Gebruikers pagina T.png') }}">
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Studentvoortgang</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+                        <p>Een docent kan ook de voortgang van hun studenten zien via de Studentvoortgang knop dat boven aan het scherm is. Wanneer de docent daarop klikt worden ze gebracht naar een andere pagina waarop ze alle studenten kunnen zien. Op die pagina kunnen docenten de namen van studenten en hun niveau. Verder kan de docent op Bekijk voortang klikken om de voortgang van de gekozen student te bekijken. Uitleg over dat is zichtbaar in het volgende gedeelte. </p>
+                        <img src="{{ asset('/images/Studentvoortgang pagina.png') }}">
+                    </div>
+                </section>
+                <section class="home-courses" aria-labelledby="courses-heading">
+                    <div class="home-section-heading">
+                        <div>
+                            <h2 id="courses-heading">Studentdetails</h2>
+                        </div>
+                    </div>
+                    <div class="row g-3 g-lg-4">
+                        <p>Wanneer een docent op de Bekijk voortgang klikt voor een student komen ze op deze scherm. Vanaf deze scherm kan een docent zien aan welke thema's, hoofdstukken en lessen een student heeft gewerkt. Ze kunnen ook zien hoeveel er gemaakt is en wat er gemaakt is. </p>
+                        <img src="{{ asset('/images/Studentdetail.png') }}">
+                        <p>Verder kan een docent aangeven wat de status van een thema is voor een student. Dit kan met de selectie bar dat zichtbaar is naast de knop "opslaan".  Daarmee kan een docent aangeven of een student nog niet gestart is met een thema, bezig is met een thema, klaar is met een thema of de thema goedgekeurd is. </p>
+                        <img src="{{ asset('/images/Studentdetail pagina.png') }}">
                     </div>
                 </section>
             {% endif %}
